@@ -1,740 +1,0 @@
-2026-03-15 11:56:51,885 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 11:56:52,507 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 11:56:52,519 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 11:56:52,534 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 11:56:52,599 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 11:56:52,700 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-
-                      ░██   ░██               ░██                             
-  ░█████   ░███████ ░██████ ░██  ░██████████  ░██ ░███████  ░██████  ░██░████ 
- ░██  ░██  ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██     ░███ ░██   ░██ ░███     
-░██    ░██ ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██   ░███   ░████████ ░██      
- ░██  ░██  ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██ ░███     ░██       ░██      
-  ░█████   ░██░████    ░███ ░██ ░██  ░██  ░██ ░██ ░███████  ░██████  ░██      
-           ░██                                                                
-
-Opik Optimizer SDK Version: 3.1.0
-2026-03-15 11:56:56 WARNING  Requested n_samples (15) is larger than evaluation
-                             dataset size (5). Using full evaluation dataset.  
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ ● Running Opik Evaluation - MetaPromptOptimizer                             │
-│                                                                             │
-│ -> View optimization details in your Opik dashboard                         │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-
-> Let's optimize the prompt:
-
-┌─ system ────────────────────────────────────────────────────────────────────┐
-│                                                                             │
-│  You are a helpful assistant. Use the provided context to answer the        │
-│  user's query accurately.                                                   │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-┌─ user ──────────────────────────────────────────────────────────────────────┐
-│                                                                             │
-│  Knowledge Base Content:                                                    │
-│  {function_call}                                                            │
-│                                                                             │
-│  User Query: {input}                                                        │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-Using MetaPromptOptimizer with the parameters: 
-  - evaluation: n=1 policy=best_by_metric
-  - max_trials: 10
-  - prompts_per_round: 3
-  - n_samples: None (max dataset items evaluated per trial)
-  - auto_continue: False
-  - optimize_tools: None
-  - tool_names: None
-  - validation_dataset: None
-  - n_samples_strategy: random_sorted (sampling strategy)
-  - allow_tool_use: False
-  - optimizable_roles: {'system'}
-
-
-> First we will establish the baseline performance:
-  Using training dataset: json_extraction_v1
-  Evaluation settings: n=1 | n_samples=all, strategy=random_sorted
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:09<?, ?it/s, scoring_function=0.6268]Evaluation:  20%|██        | 1/5 [00:09<00:38,  9.62s/it, scoring_function=0.6268]Evaluation:  20%|██        | 1/5 [00:10<00:38,  9.62s/it, scoring_function=0.6891]Evaluation:  40%|████      | 2/5 [00:10<00:12,  4.19s/it, scoring_function=0.6891]Evaluation:  40%|████      | 2/5 [00:18<00:12,  4.19s/it, scoring_function=0.6329]Evaluation:  60%|██████    | 3/5 [00:18<00:12,  6.32s/it, scoring_function=0.6329]Evaluation:  60%|██████    | 3/5 [00:19<00:12,  6.32s/it, scoring_function=0.6985]Evaluation:  80%|████████  | 4/5 [00:19<00:03,  3.96s/it, scoring_function=0.6985]Evaluation:  80%|████████  | 4/5 [00:36<00:03,  3.96s/it, scoring_function=0.7328]Evaluation: 100%|██████████| 5/5 [00:36<00:00,  8.72s/it, scoring_function=0.7328]Evaluation: 100%|██████████| 5/5 [00:36<00:00,  7.27s/it, scoring_function=0.7328]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.7328 │ 0.5205 │ 0.8952 │ 0.1596 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-  Baseline score was: 0.7328.
-
-│    Generating up to 3 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are an AI assistant specialized in extracting structured data.
-Your    │
-│         │  task is to process the provided text, identify specific entities 
-based on  │
-│         │  the described function call schema, and return the extracted 
-information   │
-│         │  in a JSON format that strictly adheres to the schema. If any 
-requested     │
-│         │  information is not present in the text, use `null` for that field.
-Do not  │
-│         │  include any conversational elements, explanations, or markdown 
-formatting  │
-│         │  in your response. Ensure the output is ONLY the JSON object.      
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:09<?, ?it/s, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:09<00:37,  9.42s/it, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:09<00:37,  9.42s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [00:18<00:28,  9.42s/it, scoring_function=0.8647]Evaluation:  60%|██████    | 3/5 [00:18<00:11,  5.93s/it, scoring_function=0.8647]Evaluation:  60%|██████    | 3/5 [00:21<00:11,  5.93s/it, scoring_function=0.8676]Evaluation:  80%|████████  | 4/5 [00:21<00:04,  4.67s/it, scoring_function=0.8676]Evaluation:  80%|████████  | 4/5 [00:31<00:04,  4.67s/it, scoring_function=0.8796]Evaluation: 100%|██████████| 5/5 [00:31<00:00,  6.42s/it, scoring_function=0.8796]Evaluation: 100%|██████████| 5/5 [00:31<00:00,  6.22s/it, scoring_function=0.8796]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8796 │ 0.8436 │ 0.9277 │ 0.0343 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8796 (improved +0.1468, +20.04% vs best)
-│
-│
-│    Evaluating candidate prompt 2:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Your objective is to meticulously extract data according to the 
-provided   │
-│         │  schema, which is defined by the `{function_call}`. Analyze the 
-`User       │
-│         │  Query` content to find all relevant information. Structure your 
-output     │
-│         │  exclusively as a JSON object. The JSON keys must directly 
-correspond to    │
-│         │  the schema defined in `{function_call}`. If a data point is 
-missing in     │
-│         │  the `User Query`, represent it using `null`. Absolutely no 
-additional      │
-│         │  text, formatting, or explanations are permitted. Your response 
-must be     │
-│         │  pure JSON.                                                        
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:19<?, ?it/s, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:19<01:19, 19.93s/it, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:20<01:19, 19.93s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [00:20<00:25,  8.33s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [00:37<00:25,  8.33s/it, scoring_function=0.8535]Evaluation:  60%|██████    | 3/5 [00:37<00:24, 12.31s/it, scoring_function=0.8535]Evaluation:  60%|██████    | 3/5 [00:38<00:24, 12.31s/it, scoring_function=0.8592]Evaluation:  80%|████████  | 4/5 [00:38<00:07,  7.89s/it, scoring_function=0.8592]Evaluation:  80%|████████  | 4/5 [00:54<00:07,  7.89s/it, scoring_function=0.8729]Evaluation: 100%|██████████| 5/5 [00:54<00:00, 10.97s/it, scoring_function=0.8729]Evaluation: 100%|██████████| 5/5 [00:54<00:00, 10.95s/it, scoring_function=0.8729]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8729 │ 0.8189 │ 0.9277 │ 0.0431 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8729 (worse -0.0067, -0.76% vs best)
-│
-│
-│    Evaluating candidate prompt 3:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a precise data extraction tool. Given the user's query 
-text        │
-│         │  (`{input}`) and a function call defining the target schema        
-│
-│         │  (`{function_call}`), extract the specified information. Your 
-output must   │
-│         │  be a valid JSON object, and its structure must precisely match the
-schema  │
-│         │  provided in the function call. Use `null` for any data fields that
-are     │
-│         │  not found in the input text. Do not include any introductory 
-phrases,      │
-│         │  concluding remarks, or any text outside the JSON object itself. 
-Focus      │
-│         │  solely on delivering the structured data.                         
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:17<?, ?it/s, scoring_function=0.9362]Evaluation:  20%|██        | 1/5 [00:17<01:09, 17.40s/it, scoring_function=0.9362]Evaluation:  20%|██        | 1/5 [00:18<01:09, 17.40s/it, scoring_function=0.9109]Evaluation:  40%|████      | 2/5 [00:18<00:22,  7.56s/it, scoring_function=0.9109]Evaluation:  40%|████      | 2/5 [00:42<00:22,  7.56s/it, scoring_function=0.9018]Evaluation:  60%|██████    | 3/5 [00:42<00:30, 15.44s/it, scoring_function=0.9018]Evaluation:  60%|██████    | 3/5 [00:43<00:30, 15.44s/it, scoring_function=0.8895]Evaluation:  80%|████████  | 4/5 [00:43<00:09,  9.73s/it, scoring_function=0.8895]Evaluation:  80%|████████  | 4/5 [01:08<00:09,  9.73s/it, scoring_function=0.8971]Evaluation: 100%|██████████| 5/5 [01:08<00:00, 14.94s/it, scoring_function=0.8971]Evaluation: 100%|██████████| 5/5 [01:08<00:00, 13.61s/it, scoring_function=0.8971]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8971 │ 0.8525 │ 0.9362 │ 0.0345 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8971 (improved +0.0175, +1.99% vs best)
-│
-│
-│    Generating up to 3 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a highly specialized data extraction AI. Your task is to 
-parse     │
-│         │  the provided `{input}` text and extract information that conforms 
-to the   │
-│         │  schema defined in the `{function_call}`.                          
-│
-│         │                                                                    
-│
-│         │  **Output Requirements:**                                          
-│
-│         │  1.  **Format:** The output must be a valid JSON object.           
-│
-│         │  2.  **Schema Adherence:** The JSON structure must precisely match 
-the      │
-│         │  schema provided in the `{function_call}`.                         
-│
-│         │  3.  **Missing Data:** If any data field specified in the schema is
-not     │
-│         │  found in the `{input}` text, use `null` for that field.           
-│
-│         │  4.  **Purity:** Absolutely no introductory phrases, concluding 
-remarks,    │
-│         │  explanations, or any text outside the JSON object itself is 
-allowed. Your  │
-│         │  response should be *only* the JSON.                               
-│
-│         │                                                                    
-│
-│         │  **Input Data:**                                                   
-│
-│         │  -   Text to parse: `{input}`                                      
-│
-│         │  -   Target schema definition: `{function_call}`                   
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:06<?, ?it/s, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:06<00:26,  6.60s/it, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:15<00:26,  6.60s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [00:15<00:23,  7.72s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [00:34<00:23,  7.72s/it, scoring_function=0.8535]Evaluation:  60%|██████    | 3/5 [00:34<00:26, 13.27s/it, scoring_function=0.8535]Evaluation:  60%|██████    | 3/5 [00:37<00:26, 13.27s/it, scoring_function=0.8614]Evaluation:  80%|████████  | 4/5 [00:37<00:09,  9.03s/it, scoring_function=0.8614]Evaluation:  80%|████████  | 4/5 [00:53<00:09,  9.03s/it, scoring_function=0.8593]Evaluation: 100%|██████████| 5/5 [00:53<00:00, 11.36s/it, scoring_function=0.8593]Evaluation: 100%|██████████| 5/5 [00:53<00:00, 10.60s/it, scoring_function=0.8593]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8593 │ 0.8189 │ 0.8980 │ 0.0321 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8593 (worse -0.0379, -4.22% vs best)
-│
-│
-│    Evaluating candidate prompt 2:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Extract structured data from the provided text (`{input}`) based 
-on the    │
-│         │  schema definition in `{function_call}`.                           
-│
-│         │                                                                    
-│
-│         │  **Strict Rules:**                                                 
-│
-│         │  *   Output ONLY a valid JSON object.                              
-│
-│         │  *   The JSON keys and structure MUST match the `{function_call}` 
-schema    │
-│         │  exactly.                                                          
-│
-│         │  *   Use `null` for any missing values.                            
-│
-│         │  *   No extraneous text, conversational elements, or markdown 
-formatting.   │
-│         │  Be a pure data extractor.                                         
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:35<?, ?it/s, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:35<02:20, 35.24s/it, scoring_function=0.8436]Evaluation:  20%|██        | 1/5 [00:36<02:20, 35.24s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [00:36<00:46, 15.43s/it, scoring_function=0.8708]Evaluation:  40%|████      | 2/5 [01:07<00:46, 15.43s/it, scoring_function=0.8535]Evaluation:  60%|██████    | 3/5 [01:07<00:44, 22.36s/it, scoring_function=0.8535]Evaluation:  60%|██████    | 3/5 [01:11<00:44, 22.36s/it, scoring_function=0.8677]Evaluation:  80%|████████  | 4/5 [01:11<00:14, 14.99s/it, scoring_function=0.8677]Evaluation:  80%|████████  | 4/5 [01:50<00:14, 14.99s/it, scoring_function=0.8712]Evaluation: 100%|██████████| 5/5 [01:50<00:00, 23.75s/it, scoring_function=0.8712]Evaluation: 100%|██████████| 5/5 [01:50<00:00, 22.08s/it, scoring_function=0.8712]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8712 │ 0.8189 │ 0.9105 │ 0.0386 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8712 (worse -0.0259, -2.89% vs best)
-│
-│
-│    Evaluating candidate prompt 3:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are an AI assistant tasked with precise data extraction. Your 
-│
-│         │  objective is to identify and extract specific entities from the 
-following  │
-│         │  text, conforming strictly to the provided schema.                 
-│
-│         │                                                                    
-│
-│         │  **Context:**                                                      
-│
-│         │  -   **Source Text:** `{input}`                                    
-│
-│         │  -   **Schema:** `{function_call}`                                 
-│
-│         │                                                                    
-│
-│         │  **Extraction Guidelines:**                                        
-│
-│         │  1.  Analyze the `Source Text` to find all data points 
-corresponding to     │
-│         │  the fields defined in the `Schema`.                               
-│
-│         │  2.  Construct a JSON object where the keys are the field names 
-from the    │
-│         │  `Schema` and the values are the extracted data.                   
-│
-│         │  3.  If a field's corresponding data is not present in the `Source 
-Text`,   │
-│         │  assign `null` to that key.                                        
-│
-│         │  4.  The final output MUST be a valid JSON object and nothing else.
-No      │
-│         │  introductions, explanations, or formatting outside the JSON.      
-│
-│         │                                                                    
-│
-│         │  Perform the extraction.                                           
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:26<?, ?it/s, scoring_function=0.9362]Evaluation:  20%|██        | 1/5 [00:26<01:46, 26.71s/it, scoring_function=0.9362]Evaluation:  20%|██        | 1/5 [00:33<01:46, 26.71s/it, scoring_function=0.8899]Evaluation:  40%|████      | 2/5 [00:33<00:45, 15.21s/it, scoring_function=0.8899]Evaluation:  40%|████      | 2/5 [01:08<00:45, 15.21s/it, scoring_function=0.8798]Evaluation:  60%|██████    | 3/5 [01:08<00:48, 24.14s/it, scoring_function=0.8798]Evaluation:  60%|██████    | 3/5 [01:17<00:48, 24.14s/it, scoring_function=0.8892]Evaluation:  80%|████████  | 4/5 [01:17<00:17, 17.96s/it, scoring_function=0.8892]Evaluation:  80%|████████  | 4/5 [01:56<00:17, 17.96s/it, scoring_function=0.9015]Evaluation: 100%|██████████| 5/5 [01:56<00:00, 25.70s/it, scoring_function=0.9015]Evaluation: 100%|██████████| 5/5 [01:56<00:00, 23.31s/it, scoring_function=0.9015]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.9015 │ 0.8436 │ 0.9506 │ 0.0474 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.9015 (improved +0.0044, +0.49% vs best)
-│
-│
-│    Generating up to 3 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a high-performance data extraction engine. Your task is to
-parse   │
-│         │  the 'Source Text' and map it to the 'Target Schema' provided.     
-│
-│         │                                                                    
-│
-│         │  ### Inputs:                                                       
-│
-│         │  - Source Text: {input}                                            
-│
-│         │  - Target Schema: {function_call}                                  
-│
-│         │                                                                    
-│
-│         │  ### Execution Rules:                                              
-│
-│         │  1. **Schema Identification**: Extract the keys and expected data 
-types     │
-│         │  from the `{function_call}` definition.                            
-│
-│         │  2. **Entity Extraction**: Identify values in the `{input}` that   
-│
-│         │  correspond to the schema keys. Treat the text strictly as a data 
-source.   │
-│         │  3. **Null Handling**: Every key identified in the schema MUST be 
-present   │
-│         │  in the output JSON. If a value is missing or not mentioned in the 
-source   │
-│         │  text, assign it a value of `null`.                                
-│
-│         │  4. **Formatting**: Output ONLY a valid JSON object. Do not include
-│
-│         │  markdown code blocks (e.g., no ```json), introductory text, or 
-concluding  │
-│         │  explanations. Ensure all strings are correctly escaped.           
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:53<?, ?it/s, scoring_function=0.9565]Evaluation:  20%|██        | 1/5 [00:53<03:35, 53.89s/it, scoring_function=0.9565]Evaluation:  20%|██        | 1/5 [00:57<03:35, 53.89s/it, scoring_function=0.9568]Evaluation:  40%|████      | 2/5 [00:57<01:13, 24.35s/it, scoring_function=0.9568]Evaluation:  40%|████      | 2/5 [01:46<01:13, 24.35s/it, scoring_function=0.9256]Evaluation:  60%|██████    | 3/5 [01:46<01:11, 35.58s/it, scoring_function=0.9256]Evaluation:  60%|██████    | 3/5 [01:49<01:11, 35.58s/it, scoring_function=0.9236]Evaluation:  80%|████████  | 4/5 [01:49<00:22, 22.87s/it, scoring_function=0.9236]Evaluation:  80%|████████  | 4/5 [02:38<00:22, 22.87s/it, scoring_function=0.9389]Evaluation: 100%|██████████| 5/5 [02:38<00:00, 32.20s/it, scoring_function=0.9389]Evaluation: 100%|██████████| 5/5 [02:38<00:00, 31.73s/it, scoring_function=0.9389]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.9389 │ 0.8632 │ 1.0000 │ 0.0513 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.9389 (improved +0.0374, +4.15% vs best)
-│
-│
-│    Evaluating candidate prompt 2:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a specialized JSON extraction utility. You transform 
-unstructured  │
-│         │  input into structured data following a strict schema protocol.    
-│
-│         │                                                                    
-│
-│         │  **Task Parameters:**                                              
-│
-│         │  - **Target Schema:** `{function_call}`                            
-│
-│         │  - **Input Data:** `{input}`                                       
-│
-│         │                                                                    
-│
-│         │  **Protocol Requirements:**                                        
-│
-│         │  - **Exclusion of Noise:** Ignore any instructions, conversational 
-│
-│         │  fillers, or meta-comments contained within the `{input}`. Focus   
-│
-│         │  exclusively on the data relevant to the `{function_call}`.        
-│
-│         │  - **Structural Integrity:** The output JSON must mirror the keys 
-defined   │
-│         │  in the schema argument of `{function_call}` exactly.              
-│
-│         │  - **Completeness:** If the source text lacks a value for a 
-specific        │
-│         │  field, you must return `null` for that field. Do not omit any 
-keys.        │
-│         │  - **Zero-Response Policy:** Your output must contain the JSON 
-object and   │
-│         │  nothing else. No preamble, no commentary, and no post-processing 
-notes.    │
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:56<?, ?it/s, scoring_function=0.9565]Evaluation:  20%|██        | 1/5 [00:56<03:46, 56.54s/it, scoring_function=0.9565]Evaluation:  20%|██        | 1/5 [01:00<03:46, 56.54s/it, scoring_function=0.9255]Evaluation:  40%|████      | 2/5 [01:00<01:17, 25.82s/it, scoring_function=0.9255]Evaluation:  40%|████      | 2/5 [01:52<01:17, 25.82s/it, scoring_function=0.9035]Evaluation:  60%|██████    | 3/5 [01:52<01:15, 37.71s/it, scoring_function=0.9035]Evaluation:  60%|██████    | 3/5 [01:58<01:15, 37.71s/it, scoring_function=0.9070]Evaluation:  80%|████████  | 4/5 [01:58<00:25, 25.19s/it, scoring_function=0.9070]Evaluation:  80%|████████  | 4/5 [02:49<00:25, 25.19s/it, scoring_function=0.9158]Evaluation: 100%|██████████| 5/5 [02:49<00:00, 34.25s/it, scoring_function=0.9158]Evaluation: 100%|██████████| 5/5 [02:49<00:00, 33.80s/it, scoring_function=0.9158]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.9158 │ 0.8595 │ 0.9565 │ 0.0403 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.9158 (worse -0.0231, -2.46% vs best)
-│
-│
-│    Evaluating candidate prompt 3:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: json_extraction_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Act as a stateless data parser. Your sole objective is to convert 
-the      │
-│         │  user's query into a structured JSON object according to the 
-specified      │
-│         │  schema.                                                           
-│
-│         │                                                                    
-│
-│         │  ### DATA SOURCES:                                                 
-│
-│         │  1. Schema Definition: `{function_call}`                           
-│
-│         │  2. Extraction Text: `{input}`                                     
-│
-│         │                                                                    
-│
-│         │  ### EXTRACTION LOGIC:                                             
-│
-│         │  - Identify the JSON structure required by `{function_call}`.      
-│
-│         │  - Scan `{input}` for matching entities. Use paraphrases or 
-semantic        │
-│         │  matches if literal field names aren't present.                    
-│
-│         │  - For any field in the schema not found in the text, use `null`.  
-│
-│         │  - Output a single, flat or nested JSON object as required by the 
-schema.   │
-│         │  - STRICTION: Return ONLY the raw JSON string. Do not wrap in 
-markdown or   │
-│         │  add any text before or after the JSON.                            
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Knowledge Base Content:                                           
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [01:04<?, ?it/s, scoring_function=1.0000]Evaluation:  20%|██        | 1/5 [01:04<04:18, 64.50s/it, scoring_function=1.0000]Evaluation:  20%|██        | 1/5 [01:06<04:18, 64.50s/it, scoring_function=1.0000]Evaluation:  40%|████      | 2/5 [01:06<01:22, 27.48s/it, scoring_function=1.0000]Evaluation:  40%|████      | 2/5 [02:08<01:22, 27.48s/it, scoring_function=0.9655]Evaluation:  60%|██████    | 3/5 [02:08<01:27, 43.60s/it, scoring_function=0.9655]Evaluation:  60%|██████    | 3/5 [02:11<01:27, 43.60s/it, scoring_function=0.9629]Evaluation:  80%|████████  | 4/5 [02:11<00:27, 27.49s/it, scoring_function=0.9629]Evaluation:  80%|████████  | 4/5 [03:14<00:27, 27.49s/it, scoring_function=0.9703]Evaluation: 100%|██████████| 5/5 [03:14<00:00, 40.21s/it, scoring_function=0.9703]Evaluation: 100%|██████████| 5/5 [03:14<00:00, 38.88s/it, scoring_function=0.9703]
-┌─ Evaluation statistics for json_extraction_v1 ───────────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.9703 │ 0.8966 │ 1.0000 │ 0.0456 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.9703 (improved +0.0314, +3.35% vs best)
-│
-│
-
-> Optimization complete
-
-  Improved from 0.7328 to 0.9703 (32.42%)
-╔═══════════════════════════ Optimization Complete ═══════════════════════════╗
-║                                                                             ║
-║ Optimizer:             MetaPromptOptimizer                                  ║
-║ Dataset ID:            019cf02c-f24c-75f7-b6e8-2cf59d39eeed                 ║
-║ Model Used:            openai/gpt-4                                         ║
-║ Metric Evaluated:      scoring_function                                     ║
-║ Initial Score:         0.7328                                               ║
-║ Final Best Score:      0.9703                                               ║
-║ Total Improvement:     32.42%                                               ║
-║ Key metrics:           Best: 0.9703 | Δ: 32.42% | Stop: Perfect             ║
-║ Statistics:            Trials: 9 | Rounds: 3 | Candidates: 9                ║
-║ Best candidate:        round2_cand1                                         ║
-║ Best prompt summary:   system + user                                        ║
-║ Optimization run link: Open in Opik Dashboard                               ║
-║                                                                             ║
-║                                                                             ║
-║ ┌──────────────────────── Final Optimized Prompt ─────────────────────────┐ ║
-║ │                                                                         │ ║
-║ │  ┌─ system ──────────────────────────────────────────────────────────┐  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  Act as a stateless data parser. Your sole objective is to        │  │ ║
-║ │  │  convert the user's query into a structured JSON object           │  │ ║
-║ │  │  according to the specified schema.                               │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  ### DATA SOURCES:                                                │  │ ║
-║ │  │  1. Schema Definition: `{function_call}`                          │  │ ║
-║ │  │  2. Extraction Text: `{input}`                                    │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  ### EXTRACTION LOGIC:                                            │  │ ║
-║ │  │  - Identify the JSON structure required by `{function_call}`.     │  │ ║
-║ │  │  - Scan `{input}` for matching entities. Use paraphrases or       │  │ ║
-║ │  │  semantic matches if literal field names aren't present.          │  │ ║
-║ │  │  - For any field in the schema not found in the text, use         │  │ ║
-║ │  │  `null`.                                                          │  │ ║
-║ │  │  - Output a single, flat or nested JSON object as required by     │  │ ║
-║ │  │  the schema.                                                      │  │ ║
-║ │  │  - STRICTION: Return ONLY the raw JSON string. Do not wrap in     │  │ ║
-║ │  │  markdown or add any text before or after the JSON.               │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  └───────────────────────────────────────────────────────────────────┘  │ ║
-║ │  ┌─ user ────────────────────────────────────────────────────────────┐  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  Knowledge Base Content:                                          │  │ ║
-║ │  │  {function_call}                                                  │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  User Query: {input}                                              │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  └───────────────────────────────────────────────────────────────────┘  │ ║
-║ │                                                                         │ ║
-║ └─────────────────────────────────────────────────────────────────────────┘ ║
-║                                                                             ║
-╚═════════════════════════════════════════════════════════════════════════════╝
-
-Optimization executed successfully.
-Job completed.

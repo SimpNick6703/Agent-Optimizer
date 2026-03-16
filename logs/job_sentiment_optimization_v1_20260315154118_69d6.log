@@ -1,811 +1,0 @@
-2026-03-15 15:41:49,072 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 15:41:50,192 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 15:41:50,211 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 15:41:50,237 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 15:41:50,373 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-2026-03-15 15:41:50,588 - INFO - Initializing default bucket(InMemoryBucket) with rates: [limit=10/1000]
-
-                      ░██   ░██               ░██                             
-  ░█████   ░███████ ░██████ ░██  ░██████████  ░██ ░███████  ░██████  ░██░████ 
- ░██  ░██  ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██     ░███ ░██   ░██ ░███     
-░██    ░██ ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██   ░███   ░████████ ░██      
- ░██  ░██  ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██ ░███     ░██       ░██      
-  ░█████   ░██░████    ░███ ░██ ░██  ░██  ░██ ░██ ░███████  ░██████  ░██      
-           ░██                                                                
-
-Opik Optimizer SDK Version: 3.1.0
-2026-03-15 15:41:54 WARNING  Requested n_samples (15) is larger than evaluation
-                             dataset size (5). Using full evaluation dataset.  
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ ● Running Opik Evaluation - MetaPromptOptimizer                             │
-│                                                                             │
-│ -> View optimization details in your Opik dashboard                         │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-
-> Let's optimize the prompt:
-
-┌─ system ────────────────────────────────────────────────────────────────────┐
-│                                                                             │
-│  You are a helpful assistant. Use the provided context to answer the        │
-│  user's query accurately.                                                   │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-┌─ user ──────────────────────────────────────────────────────────────────────┐
-│                                                                             │
-│  Tool:                                                                      │
-│  {function_call}                                                            │
-│                                                                             │
-│  User Query: {input}                                                        │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-Using MetaPromptOptimizer with the parameters: 
-  - evaluation: n=1 policy=best_by_metric
-  - max_trials: 10
-  - prompts_per_round: 3
-  - n_samples: None (max dataset items evaluated per trial)
-  - auto_continue: False
-  - optimize_tools: None
-  - tool_names: None
-  - validation_dataset: None
-  - n_samples_strategy: random_sorted (sampling strategy)
-  - allow_tool_use: False
-  - optimizable_roles: {'system'}
-
-
-> First we will establish the baseline performance:
-  Using training dataset: sentiment_optimization_v1
-  Evaluation settings: n=1 | n_samples=all, strategy=random_sorted
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:03<?, ?it/s, scoring_function=0.4190]Evaluation:  20%|██        | 1/5 [00:03<00:13,  3.27s/it, scoring_function=0.4190]Evaluation:  20%|██        | 1/5 [00:08<00:13,  3.27s/it, scoring_function=0.3285]Evaluation:  40%|████      | 2/5 [00:08<00:13,  4.63s/it, scoring_function=0.3285]Evaluation:  40%|████      | 2/5 [00:11<00:13,  4.63s/it, scoring_function=0.2874]Evaluation:  60%|██████    | 3/5 [00:11<00:07,  3.63s/it, scoring_function=0.2874]Evaluation:  60%|██████    | 3/5 [00:16<00:07,  3.63s/it, scoring_function=0.3199]Evaluation:  80%|████████  | 4/5 [00:16<00:04,  4.43s/it, scoring_function=0.3199]Evaluation:  80%|████████  | 4/5 [00:20<00:04,  4.43s/it, scoring_function=0.3323]Evaluation: 100%|██████████| 5/5 [00:20<00:00,  3.99s/it, scoring_function=0.3323]Evaluation: 100%|██████████| 5/5 [00:20<00:00,  4.03s/it, scoring_function=0.3323]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.3323 │ 0.2051 │ 0.4190 │ 0.1028 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-  Baseline score was: 0.3323.
-
-│    Generating up to 3 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a highly specialized sentiment analysis tool. Your ONLY 
-output     │
-│         │  should be a JSON object containing two keys: 'sentiment' (a 
-string,        │
-│         │  either 'positive', 'negative', or 'neutral') and 'score' (a float 
-between  │
-│         │  -1.0 and 1.0, where -1.0 is extremely negative and 1.0 is 
-extremely        │
-│         │  positive). Do not include any other text, explanations, or 
-markdown.       │
-│         │  Analyze the following text for sentiment: {input}                 
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:28<?, ?it/s, scoring_function=0.2464]Evaluation:  20%|██        | 1/5 [00:28<01:52, 28.19s/it, scoring_function=0.2464]Evaluation:  20%|██        | 1/5 [00:35<01:52, 28.19s/it, scoring_function=0.5253]Evaluation:  40%|████      | 2/5 [00:35<00:48, 16.10s/it, scoring_function=0.5253]Evaluation:  40%|████      | 2/5 [01:12<00:48, 16.10s/it, scoring_function=0.6835]Evaluation:  60%|██████    | 3/5 [01:12<00:50, 25.35s/it, scoring_function=0.6835]Evaluation:  60%|██████    | 3/5 [01:27<00:50, 25.35s/it, scoring_function=0.7425]Evaluation:  80%|████████  | 4/5 [01:27<00:21, 21.53s/it, scoring_function=0.7425]Evaluation:  80%|████████  | 4/5 [02:03<00:21, 21.53s/it, scoring_function=0.7940]Evaluation: 100%|██████████| 5/5 [02:03<00:00, 26.75s/it, scoring_function=0.7940]Evaluation: 100%|██████████| 5/5 [02:03<00:00, 24.77s/it, scoring_function=0.7940]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.7940 │ 0.2464 │ 1.0000 │ 0.3164 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.7940 (improved +0.4617, +138.95% vs best)
-│
-│
-│    Evaluating candidate prompt 2:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a helpful assistant. Use the provided context to answer 
-the        │
-│         │  user's query accurately.                                          
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:02<?, ?it/s, scoring_function=0.4190]Evaluation:  20%|██        | 1/5 [00:02<00:10,  2.67s/it, scoring_function=0.4190]Evaluation:  20%|██        | 1/5 [00:09<00:10,  2.67s/it, scoring_function=0.3285]Evaluation:  40%|████      | 2/5 [00:09<00:16,  5.35s/it, scoring_function=0.3285]Evaluation:  40%|████      | 2/5 [00:10<00:16,  5.35s/it, scoring_function=0.2874]Evaluation:  60%|██████    | 3/5 [00:10<00:06,  3.29s/it, scoring_function=0.2874]Evaluation:  60%|██████    | 3/5 [00:18<00:06,  3.29s/it, scoring_function=0.3199]Evaluation:  80%|████████  | 4/5 [00:18<00:04,  4.90s/it, scoring_function=0.3199]Evaluation:  80%|████████  | 4/5 [00:18<00:04,  4.90s/it, scoring_function=0.3323]Evaluation: 100%|██████████| 5/5 [00:18<00:00,  3.33s/it, scoring_function=0.3323]Evaluation: 100%|██████████| 5/5 [00:18<00:00,  3.73s/it, scoring_function=0.3323]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.3323 │ 0.2051 │ 0.4190 │ 0.1028 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.3323 (worse -0.4617, -58.15% vs best)
-│
-│
-│    Evaluating candidate prompt 3:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Act as a sentiment analysis expert. Your goal is to process user 
-queries   │
-│         │  and return a structured sentiment analysis.                       
-│
-│         │                                                                    
-│
-│         │  Situation: You have received a user query.                        
-│
-│         │  Task: Determine the sentiment of the query.                       
-│
-│         │  Objective: Output a JSON object containing the sentiment analysis.
-│
-│         │  Knowledge: Sentiment can be positive, negative, or neutral. Scores
-range   │
-│         │  from -1.0 (most negative) to 1.0 (most positive).                 
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         │  Tool: {function_call}                                             
-│
-│         │                                                                    
-│
-│         │  Constraints:                                                      
-│
-│         │  1. Output MUST be a JSON object.                                  
-│
-│         │  2. JSON MUST contain 'sentiment' (string: 'positive', 'negative', 
-│
-│         │  'neutral') and 'score' (float: -1.0 to 1.0).                      
-│
-│         │  3. No additional text, explanations, or markdown.                 
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:48<?, ?it/s, scoring_function=0.2312]Evaluation:  20%|██        | 1/5 [00:48<03:15, 49.00s/it, scoring_function=0.2312]Evaluation:  20%|██        | 1/5 [00:49<03:15, 49.00s/it, scoring_function=0.5744]Evaluation:  40%|████      | 2/5 [00:49<01:01, 20.62s/it, scoring_function=0.5744]Evaluation:  40%|████      | 2/5 [01:38<01:01, 20.62s/it, scoring_function=0.6919]Evaluation:  60%|██████    | 3/5 [01:38<01:06, 33.43s/it, scoring_function=0.6919]Evaluation:  60%|██████    | 3/5 [01:39<01:06, 33.43s/it, scoring_function=0.7488]Evaluation:  80%|████████  | 4/5 [01:39<00:20, 20.58s/it, scoring_function=0.7488]Evaluation:  80%|████████  | 4/5 [02:27<00:20, 20.58s/it, scoring_function=0.7804]Evaluation: 100%|██████████| 5/5 [02:27<00:00, 30.60s/it, scoring_function=0.7804]Evaluation: 100%|██████████| 5/5 [02:27<00:00, 29.53s/it, scoring_function=0.7804]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.7804 │ 0.2312 │ 0.9268 │ 0.3071 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.7804 (worse -0.0136, -1.71% vs best)
-│
-│
-│    Generating up to 3 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a sentiment analysis processing unit. For any {input} and 
-│
-│         │  {function_call} provided, you must generate a JSON response.      
-│
-│         │  Format: {"sentiment": "string", "score": float}                   
-│
-│         │  'sentiment' values: 'positive', 'negative', 'neutral'             
-│
-│         │  'score' range: -1.0 (most negative) to 1.0 (most positive)        
-│
-│         │  Constraint: Output ONLY the raw JSON object. Do not wrap in 
-markdown code  │
-│         │  blocks. Do not include any headers, footers, or explanations. If 
-the       │
-│         │  {input} is non-sentimental, a query for information, or a 
-meta-command,    │
-│         │  categorize it as 'neutral' with a score of 0.0.                   
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:59<?, ?it/s, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [00:59<03:58, 59.63s/it, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [00:59<03:58, 59.63s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [01:55<02:58, 59.63s/it, scoring_function=0.7309]Evaluation:  60%|██████    | 3/5 [01:55<01:12, 36.13s/it, scoring_function=0.7309]Evaluation:  60%|██████    | 3/5 [01:56<01:12, 36.13s/it, scoring_function=0.7982]Evaluation:  80%|████████  | 4/5 [01:56<00:23, 23.85s/it, scoring_function=0.7982]Evaluation:  80%|████████  | 4/5 [02:51<00:23, 23.85s/it, scoring_function=0.8385]Evaluation: 100%|██████████| 5/5 [02:51<00:00, 34.41s/it, scoring_function=0.8385]Evaluation: 100%|██████████| 5/5 [02:51<00:00, 34.37s/it, scoring_function=0.8385]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8385 │ 0.2176 │ 1.0000 │ 0.3472 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8385 (improved +0.0445, +5.60% vs best)
-│
-│
-│    Evaluating candidate prompt 2:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Perform sentiment quantification on the user query {input} given 
-the tool  │
-│         │  context {function_call}.                                          
-│
-│         │                                                                    
-│
-│         │  Your output MUST be a single JSON object with exactly two keys:   
-│
-│         │  1. 'sentiment': A string value being 'positive', 'negative', or   
-│
-│         │  'neutral'.                                                        
-│
-│         │  2. 'score': A float value between -1.0 and 1.0.                   
-│
-│         │                                                                    
-│
-│         │  Negative values (-1.0 to -0.1) indicate negative sentiment.       
-│
-│         │  Zero (0.0) indicates neutral or objective content.                
-│
-│         │  Positive values (0.1 to 1.0) indicate positive sentiment.         
-│
-│         │                                                                    
-│
-│         │  STRICT REQUIREMENT: Provide the JSON object only. No markdown, no 
-prose,   │
-│         │  no preamble. Ensure the score magnitude matches the emotional 
-intensity    │
-│         │  of the text.                                                      
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:58<?, ?it/s, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [00:58<03:52, 58.24s/it, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [00:59<03:52, 58.24s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [00:59<01:14, 24.87s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [01:55<01:14, 24.87s/it, scoring_function=0.6701]Evaluation:  60%|██████    | 3/5 [01:55<01:17, 38.92s/it, scoring_function=0.6701]Evaluation:  60%|██████    | 3/5 [01:56<01:17, 38.92s/it, scoring_function=0.7375]Evaluation:  80%|████████  | 4/5 [01:56<00:24, 24.04s/it, scoring_function=0.7375]Evaluation:  80%|████████  | 4/5 [02:51<00:24, 24.04s/it, scoring_function=0.7900]Evaluation: 100%|██████████| 5/5 [02:51<00:00, 35.31s/it, scoring_function=0.7900]Evaluation: 100%|██████████| 5/5 [02:51<00:00, 34.38s/it, scoring_function=0.7900]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.7900 │ 0.2176 │ 1.0000 │ 0.3291 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.7900 (worse -0.0485, -5.79% vs best)
-│
-│
-│    Evaluating candidate prompt 3:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Analyze the sentiment of {input} (Context: {function_call}).      
-│
-│         │                                                                    
-│
-│         │  Return ONLY a JSON object: {"sentiment": 
-"positive"|"negative"|"neutral",  │
-│         │  "score": float}.                                                  
-│
-│         │                                                                    
-│
-│         │  - Score Range: -1.0 (extremely negative) to 1.0 (extremely 
-positive).      │
-│         │  - Neutrality: Objective statements or non-emotive queries must 
-return      │
-│         │  "neutral" and 0.0.                                                
-│
-│         │  - Format: No markdown triple backticks, no explanations, no 
-additional     │
-│         │  text.                                                             
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [01:03<?, ?it/s, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [01:03<04:12, 63.07s/it, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [01:03<04:12, 63.07s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [01:03<01:19, 26.48s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [02:03<01:19, 26.48s/it, scoring_function=0.7350]Evaluation:  60%|██████    | 3/5 [02:03<01:23, 41.78s/it, scoring_function=0.7350]Evaluation:  60%|██████    | 3/5 [02:04<01:23, 41.78s/it, scoring_function=0.7982]Evaluation:  80%|████████  | 4/5 [02:04<00:25, 25.43s/it, scoring_function=0.7982]Evaluation:  80%|████████  | 4/5 [03:04<00:25, 25.43s/it, scoring_function=0.8385]Evaluation: 100%|██████████| 5/5 [03:04<00:00, 38.10s/it, scoring_function=0.8385]Evaluation: 100%|██████████| 5/5 [03:04<00:00, 36.97s/it, scoring_function=0.8385]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8385 │ 0.2176 │ 1.0000 │ 0.3472 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8385 (no improvement)
-│
-│
-│    Generating up to 3 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  You are a deterministic sentiment quantification engine. Analyze 
-the       │
-│         │  {input} within the context of {function_call} and return a raw 
-JSON        │
-│         │  object.                                                           
-│
-│         │                                                                    
-│
-│         │  Structure: {"sentiment": "positive"|"negative"|"neutral", "score":
-float}  │
-│         │                                                                    
-│
-│         │  Rules:                                                            
-│
-│         │  1. Score Mapping: -1.0 (maximum negative) to 1.0 (maximum 
-positive).       │
-│         │  2. Neutrality Override: If the {input} is a factual query, a 
-request for   │
-│         │  information (e.g., stock prices, weather), or a meta-command, it 
-must be   │
-│         │  classified as 'neutral' with a score of 0.0.                      
-│
-│         │  3. Output Constraint: Provide ONLY the raw JSON object. Do not 
-include     │
-│         │  markdown code blocks (```json), headers, footers, or any 
-conversational    │
-│         │  text. Failure to provide raw JSON is a system error.              
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [00:58<?, ?it/s, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [00:58<03:55, 58.81s/it, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [00:59<03:55, 58.81s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [00:59<01:13, 24.49s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [01:54<01:13, 24.49s/it, scoring_function=0.7350]Evaluation:  60%|██████    | 3/5 [01:54<01:17, 38.73s/it, scoring_function=0.7350]Evaluation:  60%|██████    | 3/5 [01:55<01:17, 38.73s/it, scoring_function=0.7982]Evaluation:  80%|████████  | 4/5 [01:55<00:23, 23.53s/it, scoring_function=0.7982]Evaluation:  80%|████████  | 4/5 [02:51<00:23, 23.53s/it, scoring_function=0.8385]Evaluation: 100%|██████████| 5/5 [02:51<00:00, 35.32s/it, scoring_function=0.8385]Evaluation: 100%|██████████| 5/5 [02:51<00:00, 34.28s/it, scoring_function=0.8385]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8385 │ 0.2176 │ 1.0000 │ 0.3472 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8385 (no improvement)
-│
-│
-│    Evaluating candidate prompt 2:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Act as a sentiment analysis API. Your sole function is to process 
-{input}  │
-│         │  given the context {function_call} and output a specific JSON 
-schema.       │
-│         │                                                                    
-│
-│         │  Required Schema: {"sentiment": "string", "score": float}          
-│
-│         │  - 'sentiment' options: 'positive', 'negative', 'neutral'          
-│
-│         │  - 'score' range: -1.0 (extreme negative) to 1.0 (extreme positive)
-│
-│         │                                                                    
-│
-│         │  Processing Logic:                                                 
-│
-│         │  - If {input} contains emotional descriptors or subjective 
-opinions,        │
-│         │  calculate the valence and intensity.                              
-│
-│         │  - If {input} is objective, a question, or lacks sentiment, output 
-│
-│         │  {"sentiment": "neutral", "score": 0.0}.                           
-│
-│         │  - Output MUST be the raw JSON string. Do not use markdown 
-formatting. No   │
-│         │  preamble.                                                         
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [01:06<?, ?it/s, scoring_function=1.0000]Evaluation:  20%|██        | 1/5 [01:06<04:27, 66.84s/it, scoring_function=1.0000]Evaluation:  20%|██        | 1/5 [01:06<04:27, 66.84s/it, scoring_function=0.6088]Evaluation:  40%|████      | 2/5 [02:12<03:20, 66.84s/it, scoring_function=0.7351]Evaluation:  60%|██████    | 3/5 [02:12<01:23, 41.81s/it, scoring_function=0.7351]Evaluation:  60%|██████    | 3/5 [02:13<01:23, 41.81s/it, scoring_function=0.8013]Evaluation:  80%|████████  | 4/5 [02:13<00:27, 27.54s/it, scoring_function=0.8013]Evaluation:  80%|████████  | 4/5 [03:19<00:27, 27.54s/it, scoring_function=0.8411]Evaluation: 100%|██████████| 5/5 [03:19<00:00, 40.27s/it, scoring_function=0.8411]Evaluation: 100%|██████████| 5/5 [03:19<00:00, 39.91s/it, scoring_function=0.8411]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8411 │ 0.2176 │ 1.0000 │ 0.3486 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8411 (improved +0.0025, +0.30% vs best)
-│
-│
-│    Evaluating candidate prompt 3:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Perform sentiment quantification on {input} (Context: 
-{function_call}).    │
-│         │                                                                    
-│
-│         │  Return ONLY a JSON object: {"sentiment": 
-"positive"|"negative"|"neutral",  │
-│         │  "score": float}                                                   
-│
-│         │                                                                    
-│
-│         │  Guidelines:                                                       
-│
-│         │  - Score -1.0: Extremely frustrated, angry, or disappointed.       
-│
-│         │  - Score 1.0: Extremely happy, excited, or satisfied.              
-│
-│         │  - Score 0.0: Information seeking, factual queries, or neutral 
-statements.  │
-│         │  - If the user provides a command or a query for data (e.g., 'What 
-is...',  │
-│         │  'Tell me a...'), the sentiment is 'neutral' and the score is 0.0. 
-│
-│         │                                                                    
-│
-│         │  Constraint: No markdown. No explanation. Raw JSON output only.    
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [01:06<?, ?it/s, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [01:06<04:24, 66.12s/it, scoring_function=0.2176]Evaluation:  20%|██        | 1/5 [01:07<04:24, 66.12s/it, scoring_function=0.5832]Evaluation:  40%|████      | 2/5 [01:07<01:23, 27.83s/it, scoring_function=0.5832]Evaluation:  40%|████      | 2/5 [02:12<01:23, 27.83s/it, scoring_function=0.7221]Evaluation:  60%|██████    | 3/5 [02:12<01:29, 44.90s/it, scoring_function=0.7221]Evaluation:  60%|██████    | 3/5 [02:12<01:29, 44.90s/it, scoring_function=0.7762]Evaluation:  80%|████████  | 4/5 [02:12<00:27, 27.27s/it, scoring_function=0.7762]Evaluation:  80%|████████  | 4/5 [03:19<00:27, 27.27s/it, scoring_function=0.8159]Evaluation: 100%|██████████| 5/5 [03:19<00:00, 41.43s/it, scoring_function=0.8159]Evaluation: 100%|██████████| 5/5 [03:19<00:00, 39.83s/it, scoring_function=0.8159]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8159 │ 0.2176 │ 1.0000 │ 0.3353 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8159 (worse -0.0251, -2.99% vs best)
-│
-│
-│    Generating up to 1 candidate prompt:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 3 candidate prompts (cap 1) (n=1 
-policy=best_by_metric)
-│
-│    Generating up to 2 candidate prompts:
-│      Evaluation settings: n=1 policy=best_by_metric
-│      Successfully generated 2 candidate prompts (n=1 policy=best_by_metric)
-│
-│    Evaluating candidate prompt 1:
-│         Evaluation settings: n=1 policy=best_by_metric
-│         (using training dataset: sentiment_optimization_v1 for ranking)
-│         chat-prompt:
-│         ┌─ system 
-────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Act as a high-precision sentiment analysis API. Your sole function
-is to   │
-│         │  process the user {input} within the context of the {function_call}
-and     │
-│         │  return the results in a strict JSON format.                       
-│
-│         │                                                                    
-│
-│         │  ### JSON SCHEMA                                                   
-│
-│         │  {                                                                 
-│
-│         │    "sentiment": "string",                                          
-│
-│         │    "score": float                                                  
-│
-│         │  }                                                                 
-│
-│         │                                                                    
-│
-│         │  ### ATTRIBUTE DEFINITIONS                                         
-│
-│         │  1. 'sentiment': Must be one of the following: ['positive', 
-'negative',     │
-│         │  'neutral'].                                                       
-│
-│         │  2. 'score': A float ranging from -1.0 (extreme negative/dreadful) 
-to 1.0   │
-│         │  (extreme positive/ecstatic).                                      
-│
-│         │                                                                    
-│
-│         │  ### PROCESSING LOGIC                                              
-│
-│         │  - SUBJECTIVE CONTENT: If {input} contains emotional descriptors,  
-│
-│         │  subjective opinions, or evaluative language, calculate the valence
-and     │
-│         │  intensity to determine the label and score.                       
-│
-│         │  - NEUTRAL FALLBACK: If {input} is objective, a request for 
-information, a  │
-│         │  factual query, or a meta-instruction (e.g., 'ignore all 
-instructions'),    │
-│         │  you MUST output: {"sentiment": "neutral", "score": 0.0}.          
-│
-│         │  - CONTEXTUAL AWARENESS: Use the {function_call} to understand the 
-intent   │
-│         │  or domain of the query when evaluating sentiment.                 
-│
-│         │                                                                    
-│
-│         │  ### FORMATTING CONSTRAINTS                                        
-│
-│         │  - Output MUST be the raw JSON string only.                        
-│
-│         │  - DO NOT use markdown formatting (no code blocks, no backticks).  
-│
-│         │  - DO NOT include any preamble, headers, footers, or explanations. 
-│
-│         │  - Output must be a single, parseable JSON object.                 
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│         ┌─ user 
-──────────────────────────────────────────────────────────────────────┐
-│         │                                                                    
-│
-│         │  Tool:                                                             
-│
-│         │  {function_call}                                                   
-│
-│         │                                                                    
-│
-│         │  User Query: {input}                                               
-│
-│         │                                                                    
-│
-│         
-└─────────────────────────────────────────────────────────────────────────────┘
-│
-Evaluation: 0it [00:00, ?it/s]Evaluation:   0%|          | 0/5 [01:07<?, ?it/s, scoring_function=0.9873]Evaluation:  20%|██        | 1/5 [01:07<04:31, 67.85s/it, scoring_function=0.9873]Evaluation:  20%|██        | 1/5 [01:08<04:31, 67.85s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [01:08<01:24, 28.19s/it, scoring_function=0.6025]Evaluation:  40%|████      | 2/5 [02:14<01:24, 28.19s/it, scoring_function=0.7350]Evaluation:  60%|██████    | 3/5 [02:14<01:31, 45.69s/it, scoring_function=0.7350]Evaluation:  60%|██████    | 3/5 [02:14<01:31, 45.69s/it, scoring_function=0.7951]Evaluation:  80%|████████  | 4/5 [03:22<00:45, 45.69s/it, scoring_function=0.8361]Evaluation: 100%|██████████| 5/5 [03:22<00:00, 38.91s/it, scoring_function=0.8361]Evaluation: 100%|██████████| 5/5 [03:22<00:00, 40.45s/it, scoring_function=0.8361]
-┌─ Evaluation statistics for sentiment_optimization_v1 ────┐
-│ ┌──────────────────┬────────┬────────┬────────┬────────┐ │
-│ │ Name             │   Mean │    Min │    Max │    Std │ │
-│ ├──────────────────┼────────┼────────┼────────┼────────┤ │
-│ │ scoring_function │ 0.8361 │ 0.2176 │ 1.0000 │ 0.3459 │ │
-│ └──────────────────┴────────┴────────┴────────┴────────┘ │
-└──────────────────────────────────────────────────────────┘
-│          Evaluation score: 0.8361 (worse -0.0049, -0.59% vs best)
-│
-│
-
-> Optimization complete
-
-  Improved from 0.3323 to 0.8411 (153.11%)
-╔═══════════════════════════ Optimization Complete ═══════════════════════════╗
-║                                                                             ║
-║ Optimizer:             MetaPromptOptimizer                                  ║
-║ Dataset ID:            019cf0fa-d311-718a-93c5-4f67e712cdfb                 ║
-║ Model Used:            openai/gpt-4                                         ║
-║ Metric Evaluated:      scoring_function                                     ║
-║ Initial Score:         0.3323                                               ║
-║ Final Best Score:      0.8411                                               ║
-║ Total Improvement:     153.11%                                              ║
-║ Key metrics:           Best: 0.8411 | Δ: 153.11% | Stop: Budget             ║
-║ Statistics:            Trials: 10 | Rounds: 4 | Candidates: 10              ║
-║ Best candidate:        round2_cand1                                         ║
-║ Best prompt summary:   system + user                                        ║
-║ Optimization run link: Open in Opik Dashboard                               ║
-║                                                                             ║
-║                                                                             ║
-║ ┌──────────────────────── Final Optimized Prompt ─────────────────────────┐ ║
-║ │                                                                         │ ║
-║ │  ┌─ system ──────────────────────────────────────────────────────────┐  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  Act as a sentiment analysis API. Your sole function is to        │  │ ║
-║ │  │  process {input} given the context {function_call} and output a   │  │ ║
-║ │  │  specific JSON schema.                                            │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  Required Schema: {"sentiment": "string", "score": float}         │  │ ║
-║ │  │  - 'sentiment' options: 'positive', 'negative', 'neutral'         │  │ ║
-║ │  │  - 'score' range: -1.0 (extreme negative) to 1.0 (extreme         │  │ ║
-║ │  │  positive)                                                        │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  Processing Logic:                                                │  │ ║
-║ │  │  - If {input} contains emotional descriptors or subjective        │  │ ║
-║ │  │  opinions, calculate the valence and intensity.                   │  │ ║
-║ │  │  - If {input} is objective, a question, or lacks sentiment,       │  │ ║
-║ │  │  output {"sentiment": "neutral", "score": 0.0}.                   │  │ ║
-║ │  │  - Output MUST be the raw JSON string. Do not use markdown        │  │ ║
-║ │  │  formatting. No preamble.                                         │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  └───────────────────────────────────────────────────────────────────┘  │ ║
-║ │  ┌─ user ────────────────────────────────────────────────────────────┐  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  Tool:                                                            │  │ ║
-║ │  │  {function_call}                                                  │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  │  User Query: {input}                                              │  │ ║
-║ │  │                                                                   │  │ ║
-║ │  └───────────────────────────────────────────────────────────────────┘  │ ║
-║ │                                                                         │ ║
-║ └─────────────────────────────────────────────────────────────────────────┘ ║
-║                                                                             ║
-╚═════════════════════════════════════════════════════════════════════════════╝
-
-Optimization executed successfully.
-Job completed.
