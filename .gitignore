@@ -1,0 +1,29 @@
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+.factorypath
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Operating System Files
+Thumbs.db
+.DS_Store
+
+# Python specific (if applicable)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+venv/
+ENV/
